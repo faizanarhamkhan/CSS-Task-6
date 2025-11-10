@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>       
+        :root {
+            --colorBrandPrimaryDark: #FF2B85;
+            --colorWhite:#ffff
+        }
+        *{
+            margin: 0%;
+            padding: 0%;
+            font-family: sans-serif;
+        }
+        header{
+            background-color:var(--colorBrandPrimaryDark) ;
+            height: 8vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            position: fixed;
+            top: 0%;
+            z-index: 5;
+        }
+        .logo> img{
+            height: 50px;
+            width:50px;
+            color: var(--colorWhite);
+                       
+        }
+        .logo{
+            margin-right: 3%;
+        }
+        .h-buttons{
+            height: 20px;
+            width: 250px;
+            border: 1px solid white;
+            padding: 10px;
+            color: var(--colorWhite);
+            text-align: center;
+            border-radius: 10px;
+            transition: background-color 0.4s,color 0.4s;
+            cursor: pointer;
+        }
+        .h-buttons:hover{
+            background-color:var(--colorWhite);
+            color: black;
+        }
+        .cross{
+            position: absolute;
+            right: 2%;
+            color: var(--colorWhite);
+            border-radius: 50%;
+            padding: 10px;
+            transition: background-color 0.4s,color 0.4s;
+        }
+        .cross:hover{
+            background-color: var(--colorWhite);
+            color: black;           
+        }
+        nav{
+            height: 15vh;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: fixed;
+            top: 8%;
+            width: 100%;
+            background-color: var(--colorWhite);
+            z-index: 5;
+        }
+        #nav1{
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            height: 7vh;
+            
+
+            align-items: center;
+            
+        }
+        .n-3{
+            display: flex;
+            justify-content: center;
+        }
+        #nav1> div> h2{
+            color: var(--colorBrandPrimaryDark);
+        }
+        .n-b1{
+            width: 100px;
+            height: 30px;
+            border: 1px solid black;
+            color: black;
+            border-radius: 5px;
+            transition: transform 0.4s ;
+            background-color: var(--colorWhite);
+        }
+        .n-b2{
+            width: 200px;
+            height: 30px;
+            border-radius: 5px;
+            border: none;
+            background-color:var(--colorBrandPrimaryDark) ;
+            color: var(--colorWhite);
+            transition: transform 0.4s ;
+        }
+        .n-b1:hover{
+            transform: scale(1.1);
+        }
+        .n-b2:hover{
+            transform: scale(1.1);
+        }
+        #nav2> div >ul{
+            display: flex;
+            list-style: none;
+            gap: 50px;
+            margin-left: 7%;
+            
+                                  
+        }
+        #nav2{
+            height: 8vh;
+            width: 100%;
+            
+            display: flex;
+            align-items: center;
+        }
+        #nav2> div >ul> li{
+            display: flex;
+            gap: 10px;
+            text-align: center;
+            align-items: center;
+            width: 110px;
+            height: 50px;
+            padding: 5px;
+            transition:background-color 0.4s ;
+        }
+        #nav2> div >ul> li:hover{
+            background-color: rgb(191, 192, 192);
+        }
+       .left{
+        height:70vh;
+        width: 15%;
+        border: 1px solid rgba(0, 0, 0, 0.134);
+        overflow-y: scroll;
+        padding: 2%;
+        border-radius: 10px;
+        position: sticky;
+        
+        
+        /* z-index: -1; */
+        top: 0%;
+       }
+        .right{
+        height: 250vh;
+        width: 70%;
+        /* border: 1px solid red; */
+        padding: 2%;
+       }     
+        main{
+            display: flex;
+            justify-content: space-around;
+            margin-top: 12%;
+        }    
+      .left> div{
+        display: flex;
+        
+      }
+      .SB{
+        padding: 3%;
+        border-radius: 20px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        transition: border 0.4s;
+      }
+      .SB:hover{
+        border: 1px solid rgb(0, 0, 0);
+        cursor: pointer;
+      }
+      [placeholder]{
+        color: black;
+        font-size: medium;
+      }
+      .first{
+        width: 100%;
+        height: 20vh;
+        background-color: #f6b6d1;
+        margin-top: 3%;
+        display: flex;
+        justify-content: space-between;
+        padding: 1%;
+        border-radius: 10px;
+      }
+      .second{
+        width: 100%;
+        height: 20vh;
+        margin-top: 3%;               
+        padding: 1%;
+        
+      }
+      .second> div> img:hover{
+        transform: scale(1.1);
+        
+      }
+      .second> div> img{
+        transition: transform 0.4s;
+
+      }
+      .third{
+        width: 100%;
+        height: 30vh;
+        margin-top: 10%;               
+        padding: 1%;
+        margin-bottom: 2%;
+        /* border: 1px solid red; */
+
+      }
+      .third> div> div> img{
+        width: 100%;
+        height: 15vh;
+        
+      }
+      .third> div> div{
+        border-radius: 10px;
+        background-color:rgb(242, 242, 242) ;
+        margin: 0%;
+        padding: 0%;
+        /* border: 1px solid red; */
+        transition: transform 0.4s;
+        
+        
+      }
+      .third> div{
+        display: flex;
+      }
+      .third> div> div:hover{
+        transform: scale(1.1);
+      }
+      .fourth{
+        width: 100%;
+        height: 40vh;
+        /* margin-top: 10%;                */
+        padding: 1%;
+        /* margin-bottom: 10%; */
+        /* border: 1px solid red; */
+      }
+      
+      .fourth> div> div{
+        border: 1px solid rgba(0, 0, 0, 0.151);
+        border-radius: 10px;
+        transition: transform 0.4s;
+        width: 100%;
+      }
+      .fourth> div> div:hover{
+        transform: scale(1.1);
+      }
+      .fourth> div> div> div> img{
+        width: 100%;
+      }
+      .fifth{
+        width: 100%;
+        height: 40vh;
+        padding: 1%;
+      }
+      .fifth> div> div{
+        border: 1px solid rgba(0, 0, 0, 0.151);
+        border-radius: 10px;
+        transition: transform 0.4s;
+        width: 100%;
+      }
+      .fifth> div> div:hover{
+        transform: scale(1.1);
+      }
+      .fifth> div> div> div> img{
+        width: 100%;
+      }
+    #section2{
+        display: flex;
+        flex-direction: column;
+        height: 150vh;
+        width: 100%;
+        margin-top: 6%;
+        gap: 2%;
+        /* border: 1px solid red; */
+        padding: 2%;
+       
+    }
+    #section2> div> h1{
+        margin-bottom: 3%;
+        
+    }
+    footer {
+       background: #fff;
+       padding: 50px 7%;
+        border-top: 1px solid #ddd;
+        margin-top: 70%;
+   }
+
+
+.footer-gd{
+  display: flex;
+  
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-decoration: underline;
+}
+
+.footer-section a {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: #222;
+  text-decoration: underline;
+  margin-right: 6px;
+  margin-bottom: 4px;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #00d8a3;
+}
+
+
+.country-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+
+.country-links a {
+  text-decoration: none;
+  color: #222;
+  font-size: 0.9rem;
+  margin: 5px 10px;
+  position: relative;
+}
+
+.country-links a::after {
+  content: "|";
+  position: absolute;
+  right: -10px;
+  color: #999;
+}
+
+
+   
+
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+
+
+    <div style="z-index: 5;">
+        <header>
+            <div class="logo">
+                <img src="https://micro-assets.foodora.com/img/ic-rider-icon.svg" alt="Logo">
+            </div>
+            <div class="h-buttons">Sign Up To Be A Restraunt Partner</div>
+            <div class="h-buttons">Sign Up For A Business Account</div>
+            <div class="cross">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </header>
+    </div>
+    <div style="z-index: 5;">
+        <nav>
+            <section id="nav1">
+                <div><h2>foodpanda</h2></div>
+                <div style="display: flex;">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>New address Service Road W Islamabad</p>
+                </div>
+                <div class="n-3">
+                    <div style="display: flex;gap: 20px;">
+                    <button class="n-b1" >Log in</button>
+                    <button class="n-b2" >Sign Up For Free Delivery</button>
+                    </div>
+                    <div style="display: flex;gap: 5px;align-items: center;margin-left: 10%;">
+                        <i class="fa-solid fa-globe"></i>
+                        <p>EN</p>
+                        <select name="" id="" style="width: 20px;height: 20px;"></select>
+                    </div>
+
+                </div>
+            </section>
+            <section id="nav2">
+                <div id="navbar">
+                    <ul>
+                    <li><i class="fa-solid fa-motorcycle"></i>Delivery</li>
+                    <li><i class="fa-solid fa-person-walking"></i>Pick-Up</li>
+                    <li><i class="fa-solid fa-suitcase-rolling"></i>pandamart</li>
+                    <li><i class="fa-solid fa-shop"></i>Shops</li>
+                    <li><i class="fa-solid fa-bowl-food"></i>Carter</li>
+                    </ul>
+                </div>
+            </section>
+        </nav>
+    </div>
+
+<!-- MAIN -->
+
+
+    <div style="z-index: -1;">
+        <main style="z-index: -1;">
+            <div class="left">
+                <div>
+                    <h3 style="margin-bottom: 30px;">Filter</h3>
+                </div>
+                <div style="flex-direction: column;gap: 10px;">
+                    <p style="margin-bottom: 10px;">Sort By</p>
+                    <label for="">
+                        <input type="radio">&nbsp;&nbsp;Relevence
+                    </label>
+                    <label for="">
+                        <input type="radio">&nbsp;&nbsp;Relevence
+                    </label>
+                    <label for="">
+                        <input type="radio">&nbsp;&nbsp;Relevence
+                    </label>
+                    <label for="">
+                        <input type="radio">&nbsp;&nbsp;Relevence
+                    </label>
+                </div>
+                <div style="flex-direction: column; margin-top: 30px;margin-bottom: 30px;gap: 10px;">
+                    <p>Quick Filters</p>
+                    <button class="n-b1">Ratings 4+</button>
+                    <button class="n-b1">Super Restraunt</button>
+                </div>
+                <div style="flex-direction: column;gap: 10px;">
+                    <p>Offers</p>
+                    <label for="">
+                        <input type="checkbox">&nbsp;&nbsp;Free Delivery
+                    </label>
+                    <label for="">
+                        <input type="checkbox">&nbsp;&nbsp;Free Delivery
+                    </label>
+                    <label for="">
+                        <input type="checkbox">&nbsp;&nbsp;Free Delivery
+                    </label>
+                </div>
+                <div style="flex-direction: column;margin-top: 20px;gap: 10px;">
+                    <p>Cuisines</p>
+                    <div style="display: flex;align-items: center;">
+                    <input class="SB" type="search" placeholder="Search For Cuisine">&nbsp;&nbsp;&nbsp;<i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    <label for="">
+                        <input type="checkbox" name="" id="">&nbsp;&nbsp;Biryani
+                    </label>
+                    
+                </div>
+            </div>
+
+            
+            <div class="right">
+                <div style="display: flex;align-items: center;">
+                <input placeholder="Search for Restraunts,Cuisines, and dishes" type="search" class="SB" style="width: 100%;height: 2vh;">&nbsp;&nbsp;&nbsp;<i style="font-size: 30px;" class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="first">
+                    <div style="width: 50%;padding: 10px;">
+                        <h1 style="margin-bottom: 20px;">Sign up for free delivery on your first order</h1>
+                        <button class="n-b2">Sgin Up</button>
+                    </div>
+                    <div style="width: 50%;padding: 10px;display: flex;align-items: center;">
+                        <img src="https://images.deliveryhero.io/image/foodpanda/web-acquisition/fp/rlp-nc-banner-logo.webp" style="margin-left: 50%; width: 30%;height: 20vh;" alt="">
+                    </div>
+
+                </div>
+
+
+                <div class="second">
+                    <div style="margin-bottom: 3%;">
+                        <h1>Your daily deals</h1>
+                    </div>
+                    <div style="display: flex;gap: 20px;height: 30vh;width: 70%;">
+                        <img style="width: 45%;height: 20vh;" src="https://images.deliveryhero.io/image/fd-pk/campaign-assets/5537adc5-92f5-11f0-bb33-7a771401eb16/desktop_tile_EnRdkg.png" alt="">
+                        <img style="width: 45%;height: 20vh;" src="https://images.deliveryhero.io/image/fd-pk/campaign-assets/5537adc5-92f5-11f0-bb33-7a771401eb16/desktop_tile_EnRdkg.png" alt="">
+                        <img style="width: 45%;height: 20vh;" src="https://images.deliveryhero.io/image/fd-pk/campaign-assets/5537adc5-92f5-11f0-bb33-7a771401eb16/desktop_tile_EnRdkg.png" alt="">
+                    </div>
+                </div>
+
+
+
+                <div class="third">
+                    <div>
+                        <h1>Cuisine for you</h1>
+                    </div>
+                    <div style="justify-content: flex-start;margin-top: 5%;gap: 20px;"> 
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div> 
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div>                                           
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div>                      
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div>                      
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div>                      
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div>
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div>                      
+                        <div>                      
+                        <img src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/73.png?height=192" alt="">                        
+                        </div>                      
+                                              
+                    </div>
+                </div>
+
+
+
+                <div class="fourth">
+                    <div style="margin-bottom: 3%">
+                        <h1>New on foodpanda</h1>
+                    </div>
+                    <div style="display: flex; gap: 50px;">
+                        <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;" >
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;" >
+                            Biryani
+                        </div>
+                    </div>
+                    
+                    </div>
+
+                </div>
+
+
+              <div>
+                <div class="fifth">
+                    <div style="margin-bottom: 3%">
+                        <h1>Pepsi kamaaal kravings</h1>
+                    </div>
+                    <div style="display: flex; gap: 50px;">
+                        <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/85.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                           Burgers
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/85.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                           Burgers
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/85.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                           Burgers
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/85.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;" >
+                            Burgers
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/85.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;" >
+                            Burgers
+                        </div>
+                    </div>                    
+                </div>
+             </div>
+             <div>
+              <div class="fourth">
+                 <div style="margin-bottom: 3%">
+                        <h1>up to 30% off</h1>
+                    </div>
+                    <div style="display: flex; gap: 50px;">
+                        <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;">
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;" >
+                            Biryani
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <img style="height: 20vh;" src="https://images.deliveryhero.io/image/foodpanda/cuisine-images/PK/193.png?height=192" alt="">
+                        </div>
+                        <div style="padding: 5px;" >
+                            Biryani
+                        </div>
+                    </div>
+               </div>
+               </div>
+
+
+               
+               <div id="section2">
+                <div>
+                    <h1>Food delivery in Islamabad has never been easier</h1>
+                    <p>Pakistan's capital and a pulsating, energetic and cosmopolitan city, Islamabad enjoys a multicultural and diverse food scene. Thanks to its rapid urbanisation, you can find numerous international chains as well as incredibly popular local and traditional establishments, offering nearly unlimited cuisine options when it comes to dining out. What's even more exciting, food delivery in Islamabad is now made super-easy and convenient. Reason? foodpanda serves across the length and breadth of this largest city of Pakistan, enabling easy delivery from restaurants in Islamabad.</p>
+                </div>
+                <div>
+                    <h1>Islamabad food delivery is just what modern fast-paced lifestyles need</h1>
+                    <p>Aside from health reasons, savouring great food could be a wonderful stress-buster! Especially in a thriving metropolis like Islamabad, you would be leading a very busy lifestyle where food always takes a backseat. Late to the office? No time to prepare food for lunch? Lazy to get up on a Sunday morning? Well, these are just a few of the everyday scenarios where you are most likely going to skip your meals. With food delivery in Islamabad, you never have to forgo your food. With our online portal and mobile app, you can quickly choose from hundreds and hundreds of restaurants, cafes, and takeaways in your city and get satisfying, healthy and delicious food right at your doorstep!</p>
+                </div>
+                <div>
+                    <h1>What to order from Islamabad restaurants for delivery</h1>
+                    <p>Perhaps, you are a die-hard fan of local delicacies prepared in a traditional way. Angeethi, Andaaz, Al-Nakheel Lebanese Cuisine, and Islamabad Grill are a few of the excellent places you can consider for authentic Pakistani food prepared just like at home. If lucky, you can even snap up our fantastic food deals in Islamabad to save some decent money while indulging to your heart's content. Maybe, you are gathering together with your friends to watch that most awaited cricket match of the year. Why not order some wonderful food, desserts and drinks to spice up the moment? Fish Fingers, Chicken Strips, and Chili Fries from Incantare Cafe & Grill, or Rajasthani Chicken Malai boti with drink and Masala Fish With Naan + Drink from Humpty Dumpty are some of the best-selling options worth a try using our prompt food delivery in Islamabad. From Subway sandwiches to Johnny Rockets burgers, from Sarang Sindhi Cuisine's Chicken Briyani to Big Bites' Chicken Combo, from Fruit Factory's smoothies to Chick Fillet pizzas, our impressive selection of restaurants come handy to suit every taste, mood, and occasion</p>
+                </div>
+                <div>
+                    <h1>Food delivery in Islamabad has never been easier</h1>
+                    <p>Pakistan's capital and a pulsating, energetic and cosmopolitan city, Islamabad enjoys a multicultural and diverse food scene. Thanks to its rapid urbanisation, you can find numerous international chains as well as incredibly popular local and traditional establishments, offering nearly unlimited cuisine options when it comes to dining out. What's even more exciting, food delivery in Islamabad is now made super-easy and convenient. Reason? foodpanda serves across the length and breadth of this largest city of Pakistan, enabling easy delivery from restaurants in Islamabad.</p>
+                </div>
+                <div>
+                    <h1>Food delivery in Islamabad has never been easier</h1>
+                    <p>Pakistan's capital and a pulsating, energetic and cosmopolitan city, Islamabad enjoys a multicultural and diverse food scene. Thanks to its rapid urbanisation, you can find numerous international chains as well as incredibly popular local and traditional establishments, offering nearly unlimited cuisine options when it comes to dining out. What's even more exciting, food delivery in Islamabad is now made super-easy and convenient. Reason? foodpanda serves across the length and breadth of this largest city of Pakistan, enabling easy delivery from restaurants in Islamabad.</p>
+                </div>
+               </div>
+
+                
+            </div>
+            
+        </main>
+
+    </div>
+    <footer>
+        <div class="footer-gd">
+
+    <div class="footer-section">
+      <h4>American Food Delivery in Islamabad</h4>
+      <a href="#">McDonald's</a>, 
+      <a href="#">KFC</a>, 
+      <a href="#">OPTP - Jinnah Super</a>, 
+      <a href="#">Subway</a>, 
+      <a href="#">Cinnabon - Centaurus</a>, 
+      <a href="#">American Steak House</a>
+    </div>
+
+    <div class="footer-section">
+      <h4>Pizza Delivery in Islamabad</h4>
+      <a href="#">Pizza Hut - Islamabad</a>, 
+      <a href="#">New Yorker Pizza</a>, 
+      <a href="#">14th Street Pizza Co.</a>, 
+      <a href="#">Domino's Pizza</a>, 
+      <a href="#">Tomatino Pizza Fiesta</a>, 
+      <a href="#">Round House Pizza</a>
+    </div>
+
+    <div class="footer-section">
+      <h4>Pakistani Food Delivery in Islamabad</h4>
+      <a href="#">Chattha's</a>, 
+      <a href="#">Gulshan Roll Inn</a>, 
+      <a href="#">Desi Bites</a>, 
+      <a href="#">Erum's Kitchen</a>, 
+      <a href="#">Cheema & Chattha Restaurant</a>, 
+      <a href="#">Spicy Neandoos Murgh Pulao</a>
+    </div>
+
+    <div class="footer-section">
+      <h4>Burger Delivery in Islamabad</h4>
+      <a href="#">Char Grill Central</a>, 
+      <a href="#">Kins Crunchy Chicken</a>, 
+      <a href="#">The Burger Company</a>, 
+      <a href="#">5 Star Pizza & Burger Hut</a>, 
+      <a href="#">Burgers Etc.</a>, 
+      <a href="#">Burger Oye</a>
+    </div>
+
+    <div class="footer-section">
+      <h4>Fast Food Delivery in Islamabad</h4>
+      <a href="#">Street 1 Cafe</a>, 
+      <a href="#">Hardees</a>, 
+      <a href="#">District 6</a>, 
+      <a href="#">Juicy Gossip</a>, 
+      <a href="#">Mr. COD</a>, 
+      <a href="#">Crunchies</a>
+    </div>
+
+    <div class="footer-section">
+      <h4>Chinese Delivery in Islamabad</h4>
+      <a href="#">Tiger Temple</a>, 
+      <a href="#">Ha' pi'</a>, 
+      <a href="#">Kim Mun Chinese</a>, 
+      <a href="#">Golden Dragon</a>, 
+      <a href="#">Dragon City</a>, 
+      <a href="#">Cock 'N' Bull</a>
+    </div>
+
+  </div>
+
+  <div class="country-links">
+    <a href="#">Bulgaria</a>
+    <a href="#">Romania</a>
+    <a href="#">Hong Kong</a>
+    <a href="#">Bangladesh</a>
+    <a href="#">Singapore</a>
+    <a href="#">Malaysia</a>
+    <a href="#">Philippines</a>
+    <a href="#">Thailand</a>
+    <a href="#">Taiwan</a>
+  </div>
+    </footer>
+</body>
+</html>
